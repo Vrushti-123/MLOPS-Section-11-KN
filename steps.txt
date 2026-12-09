@@ -16,4 +16,38 @@
     
 7) Do the same for train.py (write code and run), and evaluate.py
 8) Check the results using the mlflow link in the terminal as well as the dagshub repo.
-9)
+
+9) Then comes dvc tracking: 
+    We dont want to track our data/raw/data.csv file, we want to track our data using dvc and not git.
+    So, we do dvc init in our terminal.
+
+10) now, we want to cmbine all the processes : 
+    - preprocess
+    - train
+    - evaluate
+    all in one single pipeline --> we'll use DVC stage
+    it defines the "workflow" of how setp-by-step it'll all be executed.
+
+    Write these commands in the terminal: 
+    this creates and updates the dvc.yaml file 
+
+dvc stage add -n preprocess \
+    -p preprocess.input,preprocess.output \
+    -d src/preprocess.py -d data/raw/data.csv \
+    -o data/processed/data.csv \
+    python src/preprocess.py
+	
+	
+dvc stage add -n train \
+    -p train.data,train.model,train.random_state,train.n_estimators,train.max_depth \
+    -d src/train.py -d data/raw/data.csv \
+    -o models/model.pkl \
+    python src/train.py
+	
+dvc stage add -n evaluate \
+    -d src/evaluate.py -d models/model.pkl -d data/raw/data.csv \
+    python src/evaluate.py
+
+11) then write: dvc repro
+this creates the dvc.lock file
+This runs all the files (entire pipeline).
