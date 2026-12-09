@@ -1,0 +1,16 @@
+1) Created GitHub repo for this folder and connected it (just GPT it)
+2) Connected the GitHub repo with a new Dagshub repo (again, jsut GPT it)
+3) Create a virtual env and install requiremts file.
+4) create a params.yaml file and write all the normal/basic paramters that we would use.
+    these parameters will be hardcoded which we will actually use in our code.
+
+5) src: 
+    - __init__.py
+    - evaluate.py
+    - preprocess.py
+    - train.py
+    (just the basic structure decided).
+ 
+6) In preprocess.py: write the code for data processing.
+    then run this file: python src/preprocess.py
+    
