@@ -14,3 +14,6 @@
 6) In preprocess.py: write the code for data processing.
     then run this file: python src/preprocess.py
     
+7) Do the same for train.py (write code and run), and evaluate.py
+8) Check the results using the mlflow link in the terminal as well as the dagshub repo.
+9)
